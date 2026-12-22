@@ -1,0 +1,368 @@
+{
+  "repository": "Keddeh1/Keddeh-SYSTEMS-Virtual-File-Space-ZCG-ARCHITECTURE",
+  "scope": "Owner-private source references; not copied or executed",
+  "queries": [
+    {
+      "query": "engine",
+      "total": 8,
+      "files": [
+        {
+          "name": "KEDDEH_BRAINK_DOMAIN_SUITE_ENGINEERING_REPORT_R1.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/KEDDEH_BRAINK_DOMAIN_SUITE_ENGINEERING_REPORT_R1.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 21328,
+          "sha256": "c2a11b267709ed296b9a778e038b76a491dc793e4f8777b799b23ef32be22c46",
+          "driveId": "12DzDJYvTItDjXjRj8kObPLYQSUb35N3N",
+          "execution": "not_performed"
+        },
+        {
+          "name": "CasePath_Market_Engineered_Master_v13 (1).html",
+          "path": "imports/google-drive/KEX/CASEPATH/Marketing/CasePath_Market_Engineered_Master_v13 (1).html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 143562,
+          "sha256": "9b8f567278a921aa97d12deaee2b18715f3d66124017a4bc89242e2a641c4a27",
+          "driveId": "19dxSRreL-JOxVdHH7dcdTaOkSVwWcOyA",
+          "execution": "not_performed"
+        },
+        {
+          "name": "ultimate_resolve_engine.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/ultimate_resolve_engine.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 9785,
+          "sha256": "689a6abf0a2a0e6c4d89355c2840f068e510e1835b37a5ea6cb46cae32412a68",
+          "driveId": "19stqoM6-Qy7xXIXvVPUza0hcdM9daky6",
+          "execution": "not_performed"
+        },
+        {
+          "name": "CasePath_Market_Engineered_Master_v13.html",
+          "path": "imports/google-drive/KEX/CASEPATH/Marketing/CasePath_Market_Engineered_Master_v13.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 143562,
+          "sha256": "9b8f567278a921aa97d12deaee2b18715f3d66124017a4bc89242e2a641c4a27",
+          "driveId": "1Cc6jUutBEUX0gaIXGWVjDEkaYu9JLnkB",
+          "execution": "not_performed"
+        },
+        {
+          "name": "kex_rehydration_engine.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/kex_rehydration_engine.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 8811,
+          "sha256": "d6eb5c0f28d4ddfd03e2eb9c54934c0b4bb401ae1af1fca9b9dee1905787757b",
+          "driveId": "1IK0_2X0VoEd4Ht9k8r4SZwhP3Cg1UFr9",
+          "execution": "not_performed"
+        },
+        {
+          "name": "global_telemetry_engine.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/global_telemetry_engine.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 2541,
+          "sha256": "a06b0f0f6798f1d766abd1ccf38e64a7ecee3432ecc399651127e7fcdfe12cb9",
+          "driveId": "1N5zIuF4ZKygm1d_VLw5a5d-FvQS_zGsL",
+          "execution": "not_performed"
+        },
+        {
+          "name": "MASTER_LITIGATION_SCHEMA_AND_PROOF_ENGINE.md",
+          "path": "imports/google-drive/KEX/CASEPATH/Research_IPs/MASTER_LITIGATION_SCHEMA_AND_PROOF_ENGINE.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 15556,
+          "sha256": "83d668e8ab38111b7f9e0f9f7bbce585facedf5a8561ed571556716379ab27c8",
+          "driveId": "1iztbLuSP2ZlORfdpnLyA5n0T6ivQa7oP",
+          "execution": "not_performed"
+        },
+        {
+          "name": "sovereign_wallet_engine.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/sovereign_wallet_engine.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 5571,
+          "sha256": "4728406e5335ad0709aac5e7fe6261de6711b72f81f4416a704029dc5ed6688b",
+          "driveId": "1s4Sy_AoBrgYBCv_msnvxhMitu657dMwp",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "wrapper",
+      "total": 1,
+      "files": [
+        {
+          "name": "KEX_BRAINK_CHAT_AI_CONTROL_WRAPPER_V4.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/KEX_BRAINK_CHAT_AI_CONTROL_WRAPPER_V4.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 46818,
+          "sha256": "3cf4c7713e2fa4e38cfba840336854b3e488c899c35fd27e7a21e376b910b1d3",
+          "driveId": "1J4Z4s8WoHIPFHTKnHFREyxU88MdY3H8O",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "truth",
+      "total": 1,
+      "files": [
+        {
+          "name": "Master Truth Table of Boolean Functions - Google Gemini.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/Master Truth Table of Boolean Functions - Google Gemini.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 814341,
+          "sha256": "0495d3ee4807522ee8fa757c07ca6dc095e04a59897f82fc1ec57ef24b3fbf4e",
+          "driveId": "11EjjvHgojD9_T4CNt0GNniz1fF0labJw",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "assembler",
+      "total": 0,
+      "files": []
+    },
+    {
+      "query": "compiler",
+      "total": 5,
+      "files": [
+        {
+          "name": "ALL_SECTORS_INDEX.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_BRAINK_UNIVERSAL_SECTOR_COMPILER_V5/ALL_SECTORS_INDEX.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 2838,
+          "sha256": "4cf6665d61dfe0d73e14d117cfa9f40cd325f033346deee1c6f845d674a685e4",
+          "driveId": "12j5K0MIy0VJpMX_XAyoi_EmaEgTeYLxs",
+          "execution": "not_performed"
+        },
+        {
+          "name": "kex_0sxdna_doc_compiler.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/kex_0sxdna_doc_compiler.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 4594,
+          "sha256": "129a4085f959ef253b82b0f709d6202f1d32fc343798fa6d121c9a39adbc9190",
+          "driveId": "1SUS4LwEpNx4ZwPi9TpTld_MUgRBRblcT",
+          "execution": "not_performed"
+        },
+        {
+          "name": "The True Geometric Compiler Core - Gemini Notebook.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/The True Geometric Compiler Core - Gemini Notebook.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 332863,
+          "sha256": "44b3b616b5942af34a94ed3047b3bff95bfaf8a9be3fb1791f0cf5fa7b2436c9",
+          "driveId": "1ju5ZivOxhlmngu4uG441vpXh2C33fRwY",
+          "execution": "not_performed"
+        },
+        {
+          "name": "README.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_BRAINK_UNIVERSAL_SECTOR_COMPILER_V5/README.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 1690,
+          "sha256": "61aeb29e983a58b21fd43e720c8c72bfa8e4c073497f22637ce322640348d7be",
+          "driveId": "1p_LWgHjshR9DMIeN9EsbVSbcRmoQHemp",
+          "execution": "not_performed"
+        },
+        {
+          "name": "kex_dna_compiler.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/kex_dna_compiler.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 2996,
+          "sha256": "dda68c41b53a09f47fdf181d4f1e4ec628f76903bc7bfe3fd76d362aa59e4120",
+          "driveId": "1zsdEp8UcH0q8hki-5_gx8KA9kEIbZrK2",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "GPU",
+      "total": 1,
+      "files": [
+        {
+          "name": "compute_gpu.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/compute_gpu.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 2590,
+          "sha256": "d4590e83cf68314dd09e68e2f8d39ebb05b357ccf859cd84e6d0919ddb733b43",
+          "driveId": "1eHIIVdqfJhMnJv6JTXAchEBajiBy6hND",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "CPU",
+      "total": 0,
+      "files": []
+    },
+    {
+      "query": "10TB",
+      "total": 0,
+      "files": []
+    },
+    {
+      "query": "kernel",
+      "total": 3,
+      "files": [
+        {
+          "name": "Branch · Branch · Linux Kernel Adapter.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/Branch · Branch · Linux Kernel Adapter.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 578970,
+          "sha256": "79a459eabd75e90686e95c844fbed87433e856755af5baf9671e3b5f84613df1",
+          "driveId": "105lCFNchIdSvxf8ku7V6yF25l-o__xTB",
+          "execution": "not_performed"
+        },
+        {
+          "name": "BRAINK_KERNEL_WORKBOOK.xlsx",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Workbooks/BRAINK_KERNEL_WORKBOOK.xlsx",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 69708,
+          "sha256": "eae4b3f4c17a2ae489461a69c096892d2b7fb84153cca2a7d3558be1838386a0",
+          "driveId": "1cDCIRKLU6j0yeHDoxwLcR2gq6IjAttm1",
+          "execution": "not_performed"
+        },
+        {
+          "name": "Branch · Linux Kernel Adapter.html",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Web_Captures/Branch · Linux Kernel Adapter.html",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 578970,
+          "sha256": "c166e6395ff73a557aba46a84c31033eaf65c78704503f572bdbe3a8dedbd633",
+          "driveId": "1cqBLuHpSfcGrACiR3vIgf91wHenmG0qN",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "zcg",
+      "total": 0,
+      "files": []
+    },
+    {
+      "query": "k_computer",
+      "total": 1,
+      "files": [
+        {
+          "name": "k_computer.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/k_computer.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 2856,
+          "sha256": "f6f316c86848e3891f2a56e5ffa6575fc7c6e4d7dbaa11ae4dbb88ceb6dbed2b",
+          "driveId": "10yM5yMg4pWi1mFcqYT1G4e5LE1hxfrT2",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "vfs",
+      "total": 2,
+      "files": [
+        {
+          "name": "KEDDEH_VFS_FINDINGS.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEDDEH_VFS_RESIDENT_APPLICATION_EXPORT 2/KEDDEH_VFS_FINDINGS.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 2116,
+          "sha256": "0a8f43a11ee9febfb4813007337d6375fdd4ed3a58ea04449e1e95804da20e1f",
+          "driveId": "18zXOqStlBa27wRXFBINzBy8JaFgBsb4C",
+          "execution": "not_performed"
+        },
+        {
+          "name": "KEDDEH_VFS_FINDINGS.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEDDEH_VFS_RESIDENT_APPLICATION_EXPORT/KEDDEH_VFS_FINDINGS.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 2116,
+          "sha256": "0a8f43a11ee9febfb4813007337d6375fdd4ed3a58ea04449e1e95804da20e1f",
+          "driveId": "1VIgRlPw-y69SBgpHvpdrObH2OzXfFye8",
+          "execution": "not_performed"
+        }
+      ]
+    },
+    {
+      "query": "seed",
+      "total": 10,
+      "files": [
+        {
+          "name": "00_KEX_SENTINEL_SEED.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/00_KEX_SENTINEL_SEED.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 1697,
+          "sha256": "e84a490e283fa27b7aa6bad21ee66d94b98d9b42635f894e6d20378c710dd88a",
+          "driveId": "10MUFWyTN4zY3sZfE6vkRDtBcPSsfb1p5",
+          "execution": "not_performed"
+        },
+        {
+          "name": "KEX_SOVEREIGN_SEED_WORKBOOK.xlsx",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Workbooks/KEX_SOVEREIGN_SEED_WORKBOOK.xlsx",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 6364,
+          "sha256": "94a08291db226addbe947c79ade76d3e1494e085bf885335e2149d2f484411a2",
+          "driveId": "156a4S10GbGI8ApiCO170ebkkR5Y-4g65",
+          "execution": "not_performed"
+        },
+        {
+          "name": "SOVEREIGN_SEED.json",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/SOVEREIGN_SEED.json",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 231,
+          "sha256": "a82f612c04854cc9580092df7b83919d607326e8ba4d5416edfd8ed71876a432",
+          "driveId": "1727p7LHnuJlgEXfw3R6I9BGoSuTxRXVk",
+          "execution": "not_performed"
+        },
+        {
+          "name": "22_SELF_REHYDRATING_SEEDS_v1_0.docx",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_BRAINK_WHITEPAPER_SERIES_COMPLETE_v1_0 (1)/22_SELF_REHYDRATING_SEEDS_v1_0.docx",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 42677,
+          "sha256": "793333c8067b22762d034585785cd8e4543c5393f184d8ac51e4504c530df4ca",
+          "driveId": "17PdFIQm13yhmfQkuXqg-e82LHFu1JVtE",
+          "execution": "not_performed"
+        },
+        {
+          "name": "00_KEX_SENTINEL_SEED.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_REFRESH_ARCHIVE/00_KEX_SENTINEL_SEED.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 1392,
+          "sha256": "c5aaf5f35ba181eb69a96295e6b8399fcca2765b74d4871eadede44a34672d6c",
+          "driveId": "1D8QVfMtwNx1vh8X8AhXG2pdFgpYhBdcu",
+          "execution": "not_performed"
+        },
+        {
+          "name": "generate_sector_seeds.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/generate_sector_seeds.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 1765,
+          "sha256": "85efb71fef8b80ce43d0e866ffd49ad2b6ebeeb2c9ef5dbb0117923a8191ca55",
+          "driveId": "1DvPLXf_geqdb3Wz-Ymmgbb1j7aphS34A",
+          "execution": "not_performed"
+        },
+        {
+          "name": "11_SEED_RULE_DELTA_COMPRESSION_v1_0.docx",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_BRAINK_WHITEPAPER_SERIES_COMPLETE_v1_0 (1)/11_SEED_RULE_DELTA_COMPRESSION_v1_0.docx",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 114908,
+          "sha256": "7c2935871b332c512e66c68c799013d524c5a40b9dc291cab81e3220343dd2e2",
+          "driveId": "1TV7hxkYncVUk55WNkDoq81sm--Wkkjw-",
+          "execution": "not_performed"
+        },
+        {
+          "name": "README.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/KEX_CANVAS_LITERAL_SEED_v8/README.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 821,
+          "sha256": "8c841eb773db3d0692666db46e7fcf8aa82a8f0640fceab2eba4fb46bea1a36c",
+          "driveId": "1W_79NB8rl9Cqg0TlE3WGdbALpVZGZHmK",
+          "execution": "not_performed"
+        },
+        {
+          "name": "00_KEX_SENTINEL_SEED.md",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Research_IPs/Documents/00_KEX_SENTINEL_SEED.md",
+          "revision": "8bf5a0eef125098d1e6ee64f11f92068813e4bb1",
+          "bytes": 4402,
+          "sha256": "088049488580c87689040f313f4ab14489926d20e1f6c563218476e3d58a7b3e",
+          "driveId": "1cxuR6E6y93XDmealiqHCWgj6JKkd4Fuq",
+          "execution": "not_performed"
+        },
+        {
+          "name": "decompress_v3_seed.py",
+          "path": "imports/google-drive/KEX/KEX-BRAINK/Codebase/decompress_v3_seed.py",
+          "revision": "87b73d6253d56b2f6c8846b23eaf90df8874dd91",
+          "bytes": 3059,
+          "sha256": "52ac102bdf602757710cd9b87b995e0e022a0939879ca5759c6571696717fc48",
+          "driveId": "1f07BP571iKXJD9UMLCnFy68I9ZhIRLLW",
+          "execution": "not_performed"
+        }
+      ]
+    }
+  ]
+}
