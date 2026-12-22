@@ -1,0 +1,204 @@
+Keddeh Systems | System Estate | Service enquiries
+Base 2a9bbfaf0ff58e5c7ddaf9abf3b11b2fdfc35dc2 (native Site v15)
+Target 8909c89205912a0f4a89bef61a6b979e88fa771a (native Site v16)
+Deployment appgdep_6b2a6667c1348191a2a92a82f8a476ca
+Apply to native v15 with git apply. Run npm run verify and npm run build.
+Generated public/verification.json excluded. Regenerate with verify.
+
+diff --git a/app/globals.css b/app/globals.css
+index 23bce2c..2676bf3 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -530 +530,44 @@ button,input,select,textarea{font-family:inherit}
+ .plan-file input:focus-visible { outline:3px solid #2453aa; outline-offset:4px }
++
++/* Service selection and local enquiry */
++.estate-local-nav, .ks-services { background:#f3f6fb; color:#142d50 }
++.estate-local-nav a { color:#143864; font-weight:600 }
++.estate-hero { min-height:0; background:#fff; color:#142d50; padding:clamp(32px,5vw,78px) 6vw }
++.estate-hero>img { opacity:.88; width:46%; left:auto; right:0; z-index:-2 }
++.estate-hero:after { background:linear-gradient(90deg,#fff 54%,transparent 85%) }
++.estate-hero-copy { width:58%; max-width:800px }
++.estate-hero h1 em,.estate-hero .kicker { color:#2059ac }
++.estate-hero-copy>p:not(.kicker) { color:#344d6b; line-height:1.5; margin:12px 0 }
++.estate-actions a,.ks-services button,.ks-review a { display:inline-flex; align-items:center; justify-content:center; background:white; color:#16417e; border:1px solid #8ba3c4; border-radius:10px; min-height:46px; padding:11px 17px; font:600 1rem/1.4 system-ui; text-decoration:none; cursor:pointer }
++.estate-actions a:first-child,.ks-services button[type=submit],.ks-review a { background:#174b9a; color:white; border-color:#174b9a }
++.ks-services { padding:clamp(32px,5vw,78px) 6vw; font:1rem/1.55 system-ui }
++.ks-services header,.ks-columns { max-width:1230px; margin:auto }
++.ks-services header>p:first-child { font-weight:700; color:#174b9a; letter-spacing:.09em; text-transform:uppercase; font-size:.84rem }
++.ks-services h2 { font-size:clamp(2rem,4vw,3.45rem); line-height:1.1; letter-spacing:-.045em }
++.ks-services p { margin:12px 0 20px; color:#354f71 }
++.ks-columns { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(24px,6vw,106px); margin-top:32px }
++.ks-columns>* { min-width:0 }
++.ks-services fieldset { border:0; padding:0; margin:0 0 24px; min-width:0 }
++.ks-services legend,.ks-services h3 { font:bold 1.35rem/1.3 system-ui; margin-bottom:12px }
++.ks-services label { font-weight:650; display:block }
++.ks-services fieldset label { display:flex; align-items:center; gap:16px; border:1px solid #adbed6; border-radius:12px; padding:14px 18px; margin-bottom:10px; cursor:pointer; background:white }
++.ks-services fieldset label:has(:checked) { background:#e5efff; box-shadow:inset 0 0 0 2px #2155a8 }
++.ks-services input { accent-color:#174b9a; width:20px; height:20px }
++.ks-services small { display:block; color:#425878; font-size:.93rem; font-weight:400 }
++.ks-services form { background:white; border:1px solid #cad6e7; border-radius:16px; padding:clamp(18px,3vw,40px); align-self:start }
++.ks-services textarea { display:block; font:inherit; color:#142d50; background:white; width:100%; margin:7px 0 18px; padding:12px; border:1px solid #8195b4; border-radius:10px; resize:vertical }
++.ks-services textarea::placeholder { color:#52647d }
++.ks-review p { white-space:pre-wrap; overflow-wrap:anywhere }
++.ks-review a { margin:0 8px 8px 0 }
++.ks-services [role=status]:not(:empty) { margin-top:12px; font-weight:600 }
++.ks-services form>a { text-decoration:underline; color:#16417e }
++.estate-actions a:hover,.ks-services :is(button,.ks-review a):hover { background:#0b377b; color:white }
++.estate-actions a:active,.ks-services :is(button,.ks-review a):active { transform:translateY(1px) }
++.ks-services :focus-visible,.estate-actions a:focus-visible { outline:3px solid #a4480c; outline-offset:4px }
++@media(max-width:800px) {
++  .ks-columns { grid-template-columns:minmax(0,1fr) }
++  .estate-hero-copy { width:100% }
++  .estate-hero>img { display:none }
++  .estate-actions { gap:8px }
++  .estate-actions a { flex:1 1 auto }
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index a30b1c9..b4b3f14 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -24,2 +24,3 @@ import ObserverWorkspace from "../components/ObserverWorkspace";
+ import RecursiveProjection from "../components/RecursiveProjection";
++import ServiceBrief from "../components/ServiceBrief";
+ import RuntimeLaunch from "../components/RuntimeLaunch";
+@@ -618,3 +619,3 @@ export default function Home() {
+ 
+-      <nav className="estate-local-nav" aria-label="On this page"><a href="#launch">Launch software</a><a href="#observer-workspace">Spatial workspace</a><a href="#structural-projector">Recursive projection</a><a href="#estate-explorer">Choose a system</a><a href="#intake">Delivery plan</a><a href="#standards">Evidence and delivery</a></nav>
++      <nav className="estate-local-nav" aria-label="On this page"><a href="#services">Services</a><a href="#launch">Launch software</a><a href="#observer-workspace">Spatial workspace</a><a href="#structural-projector">Recursive projection</a><a href="#estate-explorer">Choose a system</a><a href="#intake">Delivery plan</a><a href="#standards">Evidence and delivery</a></nav>
+       <main id="top">
+@@ -622,4 +623,5 @@ export default function Home() {
+           <img src="https://www.keddeh.com/media/cinematic-substrate.webp" alt="" width="1792" height="1024" />
+-          <div className="estate-hero-copy"><p className="kicker">KEDDEH SYSTEMS / CONNECTED ARCHITECTURE</p><h1 id="opening-title">One connected estate.<br /><em>Independent systems.</em></h1><p>BRAINK governs execution and evidence. KEX locates state, identity and relationships. IL-LLM structures language and knowledge. Their interfaces connect the work; each retains its own responsibility.</p><p className="estate-page-purpose">Choose a system below. See what it does, how it relates to the estate, and the relevant tool or evidence you can explore next.</p><p className="estate-authorship">Architecture by Aboudy Keddeh — Systems Architect</p><div className="estate-actions"><a href="#observer-workspace">Enter the workspace</a><a href="#estate-explorer">Explore the systems</a></div></div>
++          <div className="estate-hero-copy"><p className="kicker">KEDDEH SYSTEMS / CONNECTED ARCHITECTURE</p><h1 id="opening-title">One connected estate.<br /><em>Independent systems.</em></h1><p>BRAINK governs execution and evidence. KEX locates state, identity and relationships. IL-LLM structures language and knowledge. Their interfaces connect the work; each retains its own responsibility.</p><p className="estate-page-purpose">Bring us a manual process, a software integration or an application you need to run. Start with a scoped service or explore the software yourself.</p><p className="estate-authorship">Architecture by Aboudy Keddeh — Systems Architect</p><div className="estate-actions"><a href="#services">Scope a project</a><a href="#launch">Open software</a><a href="#estate-explorer">Explore the systems</a></div></div>
+         </section>
++        <ServiceBrief />
+         <RuntimeLaunch />
+diff --git a/components/ServiceBrief.tsx b/components/ServiceBrief.tsx
+new file mode 100644
+index 0000000..ee3179e
+--- /dev/null
++++ b/components/ServiceBrief.tsx
+@@ -0,0 +1,52 @@
++"use client";
++import { useState } from "react";
++import { services, serviceBrief } from "../lib/service-brief";
++
++export default function ServiceBrief() {
++  const [index, choose] = useState(0);
++  const [challenge, describe] = useState("");
++  const [outcome, measure] = useState("");
++  const [review, show] = useState(false);
++  const [notice, notify] = useState("");
++  const item = services[index];
++  const draft = serviceBrief(index, challenge, outcome);
++  function edit() { show(false); notify(""); }
++  async function copy() {
++    if (!draft) return;
++    try { await navigator.clipboard.writeText(draft.body); notify("Copied. Paste it into an email to inquiries@keddeh.com."); }
++    catch { notify("Select the request above and copy it manually."); }
++  }
++  return <section id="services" className="ks-services" aria-labelledby="services-title">
++    <header><p>Engineering services</p><h2 id="services-title">What needs to work better?</h2>
++    <p>Choose a starting point. See what you’ll receive and how pricing works before you request a quote.</p></header>
++    <div className="ks-columns">
++      <div>
++        <fieldset><legend>Choose a service</legend>
++          {services.map((service, i) => <label key={service.title}>
++            <input type="radio" name="service" checked={index === i} onChange={() => { choose(i); edit(); }} />
++            <span>{service.need}<small>{service.title}</small></span>
++          </label>)}
++        </fieldset>
++        <div aria-live="polite"><h3>{item.title}</h3><p>{item.deliverable}</p><p><strong>How we charge</strong><br/>{item.terms}</p></div>
++      </div>
++      <form onSubmit={event => {event.preventDefault(); if (draft) {show(true);notify("");} else notify("Enter a process and a measurable outcome. Spaces alone won’t work.");}}>
++        <h3>Prepare a quote request</h3>
++        <p id="scope-help">Use examples without names, customer records or passwords. Up to 320 characters per answer.</p>
++        <label htmlFor="ks-process">What happens today?</label>
++        <textarea id="ks-process" required maxLength={320} aria-describedby="scope-help" rows={3} placeholder={item.example} value={challenge} onChange={e => {describe(e.target.value);edit();}}/>
++        <label htmlFor="ks-result">How would you measure success?</label>
++        <textarea id="ks-result" required maxLength={320} aria-describedby="scope-help" rows={3} placeholder={item.outcome} value={outcome} onChange={e => {measure(e.target.value);edit();}}/>
++        {!review && <button type="submit">Review request</button>}
++        {review && draft && <div className="ks-review">
++          <h4>Review before sending</h4><p>{draft.body}</p>
++          <p>Send to inquiries@keddeh.com. Keddeh Systems will need to agree scope and price with you before work begins.</p>
++          {draft.href ? <a href={draft.href}>Open email draft</a> : <p>This request is too long for an email link. Copy it into your mail app.</p>}
++          <button type="button" onClick={copy}>Copy request</button>
++        </div>}
++        <div role="status">{notice || (review ? "Ready to review. Nothing has been sent." : "")}</div>
++        <p>Only your email app sends the request. This page takes no payment and stores no enquiry on the server.</p>
++        <a href="https://www.keddeh.com/privacy">Privacy notice</a>
++      </form>
++    </div>
++  </section>;
++}
+diff --git a/lib/service-brief.ts b/lib/service-brief.ts
+new file mode 100644
+index 0000000..a301ebf
+--- /dev/null
++++ b/lib/service-brief.ts
+@@ -0,0 +1,18 @@
++export const services = [
++  { title: 'Workflow review', need: 'Find where work stalls', deliverable: 'A map of one process, a baseline measure and a prioritised fix list.', terms: 'Fixed fee for the review. Implementation is quoted separately.', example: 'A claims team enters the same referral in two systems.', outcome: 'Identify the repeated steps and measure time spent per referral.' },
++  { title: 'Automation pilot', need: 'Connect two tools', deliverable: 'A working handoff in a test environment, exception handling and an operator guide.', terms: 'Fixed milestones for one workflow. Production access and vendor fees are scoped separately.', example: 'A coordinator copies approved requests into a work queue.', outcome: 'Create one record per approval and flag missing details for review.' },
++  { title: 'Managed deployment', need: 'Run a service reliably', deliverable: 'A deployment and recovery plan for one application, with monitoring and a tested restore before handover.', terms: 'Setup plus optional monthly support. Capacity, hosting costs and support hours require agreement.', example: 'Our field team needs access to a shared reporting application.', outcome: 'Restore a sample report after a test outage and measure recovery time.' },
++] as const;
++
++export function serviceBrief(index: number, challenge: string, outcome: string) {
++  const service = services[index];
++  const fields = [challenge, outcome].map(value => value.trim());
++  if (!service || fields.some(value => !value || value.length > 320)) return null;
++  const subject = 'Scope request | ' + service.title;
++  const body = ['Please scope and quote the following service.', service.title,
++    'Current process: ' + fields[0], 'Success measure: ' + fields[1],
++    'Please confirm deliverables, exclusions, timing, total AUD price and payment terms.'].join('\n\n');
++  const href = 'mailto:inquiries@keddeh.com?subject=' + encodeURIComponent(subject) +
++    '&body=' + encodeURIComponent(body.replace(/[\uD800-\uDFFF]/gu, '\uFFFD'));
++  return { body, href: href.length <= 1900 ? href : null };
++}
+diff --git a/package.json b/package.json
+index 2d2e285..985f0a3 100644
+--- a/package.json
++++ b/package.json
+@@ -9,3 +9,3 @@
+     "install:ci": "bash scripts/install-pnpm.sh",
+-    "verify": "tsc --noEmit --incremental false && node tests/design-coherence.mjs && node tests/launch-contract.mjs && node tests/observer-workspace.mjs && node tests/projection-ledger.mjs && node tests/workflows.mjs",
++    "verify": "tsc --noEmit --incremental false && node tests/design-coherence.mjs && node tests/launch-contract.mjs && node tests/observer-workspace.mjs && node tests/projection-ledger.mjs && node --experimental-strip-types tests/service-brief.mjs && node tests/workflows.mjs",
+     "dev": "node scripts/run-framework.mjs dev",
+diff --git a/tests/service-brief.mjs b/tests/service-brief.mjs
+new file mode 100644
+index 0000000..4dbf414
+--- /dev/null
++++ b/tests/service-brief.mjs
+@@ -0,0 +1,17 @@
++import assert from 'node:assert/strict';
++import {serviceBrief,services} from '../lib/service-brief.ts';
++assert.equal(services.length,3);
++for (const [i,item] of services.entries()) {
++  const brief = serviceBrief(i,'A&B?cc=wrong@example.org','☀ 10% fewer errors');
++  const link = new URL(brief.href);
++  assert.equal(link.protocol,'mailto:');
++  assert.equal(link.pathname,'inquiries@keddeh.com');
++  assert.deepEqual([...link.searchParams.keys()],['subject','body']);
++  assert.ok(link.searchParams.get('subject').includes(item.title));
++  assert.equal(link.searchParams.get('body'),brief.body);
++  assert.ok(brief.body.includes('☀ 10%'));
++}
++for (const args of [[3,'a','b'],[0,' ','b'],[0,'a',''],[1,'x'.repeat(321),'b']])
++  assert.equal(serviceBrief(...args),null);
++assert.equal(serviceBrief(0,'例'.repeat(320),'b').href,null);
++console.log('Three service drafts, recipient isolation, encoding, invalid input and copy fallback passed');
+diff --git a/tests/workflows.mjs b/tests/workflows.mjs
+index 445aea4..a94d9f8 100644
+--- a/tests/workflows.mjs
++++ b/tests/workflows.mjs
+@@ -46,3 +46,3 @@ const mockReact = { ...React,
+ };
+-const { default: Home } = compile('app/page.tsx', { react: mockReact, '../components/RuntimeLaunch':{__esModule:true,default:()=>React.createElement('section',{id:'launch'})}, '../components/RecursiveProjection':{__esModule:true,default:()=>React.createElement('section',{id:'structural-projector'})}, '../components/ObserverWorkspace': {__esModule:true,default:()=>React.createElement('section',{id:'observer-workspace'})}, '../lib/workflows': {deriveWorkflow,restorePlan,standards} });
++const { default: Home } = compile('app/page.tsx', { react: mockReact, '../components/ServiceBrief':{__esModule:true,default:()=>React.createElement('section',{id:'services'})}, '../components/RuntimeLaunch':{__esModule:true,default:()=>React.createElement('section',{id:'launch'})}, '../components/RecursiveProjection':{__esModule:true,default:()=>React.createElement('section',{id:'structural-projector'})}, '../components/ObserverWorkspace': {__esModule:true,default:()=>React.createElement('section',{id:'observer-workspace'})}, '../lib/workflows': {deriveWorkflow,restorePlan,standards} });
+ function render(){ cursor=0; return Home(); }
+@@ -84,3 +84,3 @@ check('UI-02', ['quality'], 'Domain filtering keeps selected detail in the visib
+ check('UI-03', ['wcag','quality'], 'Rendered semantics: named controls, 3 labelled radio groups, single h1, internal anchor targets and five evidence labels.', () => {
+-  const tree=render(); const ids=[...walk(tree,n=>n.props?.id).map(n=>n.props.id),'observer-workspace','structural-projector','launch']; assert.equal(new Set(ids).size,ids.length);
++  const tree=render(); const ids=[...walk(tree,n=>n.props?.id).map(n=>n.props.id),'observer-workspace','structural-projector','launch','services']; assert.equal(new Set(ids).size,ids.length);
+   assert.equal(walk(tree,n=>n.type==='h1').length,1);
