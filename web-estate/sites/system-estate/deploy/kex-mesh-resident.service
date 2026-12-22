@@ -1,0 +1,24 @@
+[Unit]
+Description=Keddeh System Estate resident mesh synchronization
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=keddeh
+Group=keddeh
+WorkingDirectory=/opt/keddeh/system-estate
+EnvironmentFile=/etc/keddeh/mesh.env
+Environment=KEX_STATE_DIR=/var/lib/keddeh-estate
+StateDirectory=keddeh-estate
+ExecStart=/usr/bin/node /opt/keddeh/system-estate/scripts/mesh-resident.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
