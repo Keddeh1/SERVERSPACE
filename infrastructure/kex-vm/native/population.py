@@ -1,7 +1,8 @@
 """Keddeh word population: one-origin addresses, shared vocabulary, full-state continuation.
 Experimental implementation; original v4 crossing law retained.
 """
-import json,zlib,re,struct
+import json,zlib,re,struct,sys
+from math import lcm
 from array import array
 from kex_v4_software_loadout import SINGULARITY_GRID
 class Population:
@@ -10,9 +11,12 @@ class Population:
         self.matrix=list(matrix)
         self.words=[]
         self.index={}
-        self.addresses=array("Q")
+        self.addresses=array("I")
+        self.period=lcm(len(self.matrix),9)
+        self.crossings=tuple(self.matrix[i%len(self.matrix)]*SINGULARITY_GRID[i%9] for i in range(self.period)) if self.period<=1000000 else None
     def populate(self,text):
-        for word in re.findall(r"\s+|[^\s]+",text):
+        for match in re.finditer(r"\s+|[^\s]+",text):
+            word=match.group()
             address=self.index.get(word)
             if address is None:
                 self.words.append(word)
@@ -24,7 +28,7 @@ class Population:
         return self.words[self.addresses[position-1]-1]
     def crossing(self,position):
         if not 1<=position<=len(self.addresses): raise IndexError(position)
-        return self.matrix[position%len(self.matrix)]*SINGULARITY_GRID[position%9]
+        return self.crossings[position%self.period] if self.crossings is not None else self.matrix[position%len(self.matrix)]*SINGULARITY_GRID[position%9]
     def text(self):
         return "".join(self.words[a-1] for a in self.addresses)
     def seed(self):
@@ -38,5 +42,5 @@ class Population:
         p.words=s["words"]
         p.index={w:i+1 for i,w in enumerate(p.words)}
         if len(p.index)!=len(p.words) or any(not 1<=a<=len(p.words) for a in s["addresses"]): raise ValueError("Invalid population")
-        p.addresses=array("Q",s["addresses"])
+        p.addresses=array("I",s["addresses"])
         return p
