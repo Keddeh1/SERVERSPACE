@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {createWireClient} from "./kex-wire-client.mjs";
+const env={KEX_MESH_BROKER_KEY:"test-only",KEX_APP_URI:"kex://system-estate/node-01"};
+const hash=p=>createHash("sha256").update(JSON.stringify(p)).digest("hex");
+test("discovery",async()=>{const c=createWireClient(env,async()=>Response.json({protocol:"keddeh-genesis-mesh/v2",wireProtocol:"kex-wire/1.0"}));await c.discover();});
+test("bilateral frame",async()=>{const c=createWireClient(env,async(url,opts)=>{const f=JSON.parse(opts.body);assert.equal(f.payloadSha256,hash(f.payload));assert.equal(opts.headers.Authorization,"Bearer test-only");return Response.json({...f,frameType:f.frameType+".ack"});});for(const type of ["ping","state.delta","knowledge.publish","knowledge.query","dispatch.claim","dispatch.complete"])assert.deepEqual(await c.send(type,{test:true}),{test:true});});
+test("reject tampered ack",async()=>{const c=createWireClient(env,async()=>Response.json({protocol:"kex-wire/1.0",frameType:"ping.ack",payload:{},payloadSha256:"bad"}));await assert.rejects(c.send("ping",{}));});
+test("reject unexpected host",()=>assert.throws(()=>createWireClient({...env,KEX_MESH_HUB_URL:"http://127.0.0.1"})));
+test("reject missing credentials",()=>assert.throws(()=>createWireClient({})));
