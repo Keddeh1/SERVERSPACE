@@ -51,5 +51,15 @@ def compute_population(text: str, matrix: list[int], prior_seed: str | None = No
         raise RuntimeError("population roundtrip mismatch")
     return {"positions":len(p.addresses),"vocabulary":len(p.words),"seed":base64.b64encode(seed).decode(),"roundtrip":True,"implementation":"experimental population; not full KEX ENGINE"}
 
+@server.tool(annotations=ToolAnnotations(readOnlyHint=True,openWorldHint=False))
+def resolve_mathematical_workload(sentence: str, env_anchor: str = "NATURE") -> dict:
+    """Execute the original Keddeh mathematical resolver; return its mathematical output, not an IL-LLM interpretation."""
+    if len(sentence)>100000 or len(env_anchor)>1024:
+        raise ValueError("input exceeds service resource budget")
+    sys.path.insert(0,str(ROOT.parents[1]/"infrastructure/kex-vm/native"))
+    from ultimate_resolve_engine import UltimateResolveEngine
+    result=UltimateResolveEngine().execute_math_resolve(sentence,env_anchor)
+    return json.loads(json.dumps(result,allow_nan=False))
+
 if __name__=="__main__":
     server.run(transport="streamable-http")
