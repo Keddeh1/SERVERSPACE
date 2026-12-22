@@ -4,6 +4,10 @@
 
 Owner-hosted computational infrastructure, software custody and web estate integration.
 
+## Primary engineering skill
+
+[GitHub engineering master skill and complete task specification](GITHUB-SKILL.md) — native execution, resource inventory, dependencies, acceptance and first task.
+
 ## Architecture
 KEX provides state, identity and addressing; BRAINK governs execution; IL-LLM provides semantic and knowledge processing. Hosting, transport, storage and authority remain distinct. The objective is continuing seed-systems rather than disposable workers.
 
