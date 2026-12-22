@@ -26,10 +26,15 @@ import json,sys,pathlib
 name,key,root=sys.argv[1:]
 p=pathlib.Path(root)
 (p/'meta-data').write_text(json.dumps({'instance-id':name,'local-hostname':name}))
-(p/'user-data').write_text('#cloud-config\n'+json.dumps({'hostname':name,'users':[{'name':'keddeh','groups':['sudo'],'sudo':'ALL=(ALL) NOPASSWD:ALL','shell':'/bin/bash','ssh_authorized_keys':[key]}],'ssh_pwauth':False,'disable_root':True,'packages':['qemu-guest-agent','git','curl','python3','ca-certificates'],'runcmd':[['systemctl','enable','--now','qemu-guest-agent']]}))
+(p/'user-data').write_text('#cloud-config\n'+json.dumps({'hostname':name,'users':[{'name':'keddeh','groups':['sudo'],'sudo':'ALL=(ALL) NOPASSWD:ALL','shell':'/bin/bash','ssh_authorized_keys':[key]}],'ssh_pwauth':False,'disable_root':True,'packages':['qemu-guest-agent','git','curl','python3','ca-certificates','pciutils','clinfo'],'runcmd':[['systemctl','enable','--now','qemu-guest-agent']]}))
 PY
 cloud-localds "$ROOT/seed.iso" "$ROOT/user-data" "$ROOT/meta-data"
-virt-install --name "$NAME" --memory "${KEX_VM_RAM_MB:-8192}" --vcpus "${KEX_VM_CPUS:-16}" --cpu host-passthrough --import --os-variant debian12 --disk "path=$ROOT/system.qcow2,format=qcow2,bus=virtio" --disk "path=$ROOT/seed.iso,device=cdrom" --network "bridge=$KEX_VM_BRIDGE,model=virtio" --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 --graphics none --noautoconsole
+GPU_ARGS=()
+if [[ -n "${KEX_GPU_PCI:-}" ]]; then
+  [[ "$KEX_GPU_PCI" =~ ^[0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$ ]] || exit 2
+  GPU_ARGS+=(--hostdev "$KEX_GPU_PCI")
+fi
+virt-install "${GPU_ARGS[@]}" --name "$NAME" --memory "${KEX_VM_RAM_MB:-8192}" --vcpus "${KEX_VM_CPUS:-16}" --cpu host-passthrough --import --os-variant debian12 --disk "path=$ROOT/system.qcow2,format=qcow2,bus=virtio" --disk "path=$ROOT/seed.iso,device=cdrom" --network "bridge=$KEX_VM_BRIDGE,model=virtio" --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 --graphics none --noautoconsole
 virsh autostart "$NAME"
 for i in $(seq 1 60); do
   ADDR=$(virsh domifaddr "$NAME" --source agent 2>/dev/null || true)
