@@ -1,0 +1,17 @@
+[Unit]
+Description=Keddeh Systems native computational runner
+After=network-online.target
+[Service]
+User=keddeh
+Group=keddeh
+StateDirectory=keddeh-runner
+WorkingDirectory=/opt/keddeh/SERVERSPACE/infrastructure/kex-vm/native
+ExecStart=/usr/bin/python3 /opt/keddeh/SERVERSPACE/infrastructure/kex-vm/native/runner.py --state /var/lib/keddeh-runner run
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
