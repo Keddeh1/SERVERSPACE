@@ -1,0 +1,5 @@
+# Keddeh Systems | OpenAI integration
+
+Sources: https://developers.openai.com/plugins/build/plugins ; https://developers.openai.com/plugins/deploy/connect-chatgpt ; https://developers.openai.com/plugins/concepts/mcp-server ; https://developers.openai.com/api/docs/guides/tools-skills
+
+Root portable manifest and skills directory follow the documented package layout. The bundled OpenAI documentation MCP provides current reference lookup, not KEX execution. Native MCP must expose named tools with schemas and annotations, validate inputs and return actual results. Use stable HTTPS streamable HTTP or Secure MCP Tunnel for private testing; public submission requires HTTPS. Implement MCP authorization for private data and mutations. Test with MCP Inspector, then install via ChatGPT Plugins and evaluate tool selection. For API self-hosted execution register capability directories. Preserve KEX runtime and owner infrastructure. No automatic installation or permission escalation is implied. Manifest validation, native endpoint integration and installed-client tests remain outstanding.
