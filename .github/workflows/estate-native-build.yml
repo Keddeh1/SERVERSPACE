@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: [self-hosted, linux, keddeh-serverspace, estate]
+    runs-on: [self-hosted, linux, keddeh-serverspace]
     timeout-minutes: 20
     defaults:
       run:
