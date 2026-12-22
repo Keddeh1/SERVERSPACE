@@ -12,6 +12,9 @@ def publish(root):
         # Job identity convention: github:<commit SHA>:<operation>.
         m=re.fullmatch(r"github:([0-9a-f]{40}):([a-zA-Z0-9_-]+)",job)
         if not m or m[2]!=op:continue
+        # Until execution is bound to an immutable source checkout, do not
+        # publish a success or failure against an unverified revision.
+        continue
         body=json.dumps({"state":"success" if status=="complete" else "failure","context":"keddeh/native/"+op,"description":"Native runner execution "+status}).encode()
         req=urllib.request.Request("https://api.github.com/repos/Keddeh1/SERVERSPACE/statuses/"+m[1],data=body,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},method="POST")
         with urllib.request.urlopen(req,timeout=20) as response:
