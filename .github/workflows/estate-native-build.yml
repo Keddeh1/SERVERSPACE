@@ -1,0 +1,41 @@
+name: Estate native build
+on:
+  workflow_dispatch:
+  push:
+    branches: [estate/native-operating-environment]
+    paths:
+      - 'web-estate/sites/system-estate/**'
+      - '.github/workflows/estate-native-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: estate-native-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: [self-hosted, linux, keddeh-serverspace, estate]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web-estate/sites/system-estate
+    env:
+      KEDDEH_EXECUTION_PROFILE: managed-linux
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify owner runtime prerequisites
+        run: |
+          node --version
+          pnpm --version
+          command -v timeout
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Validate source
+        run: pnpm lint
+      - name: Validate bridge syntax
+        run: |
+          bash -n scripts/reconcile-git.sh
+          node --check scripts/github-bridge.mjs
+      - name: Build Estate
+        run: pnpm build
