@@ -41,3 +41,7 @@ The existing root [Boost Software License 1.0](LICENSE) is preserved. Individual
 ---
 **Keddeh Systems** · ENGINEER · AUTOMATE · SCALE  
 Aboudy Keddeh — Systems Architect · [keddeh.com](https://keddeh.com)
+
+## Governing system engineering specification
+
+[System Estate — complete engineering specification](SYSTEM-ENGINEERING.md): architecture, dependency derivation, necessity analysis, work breakdown, recursive correction and acceptance.
