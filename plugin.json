@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "keddeh-systems",
+  "version": "0.1.0",
+  "description": "Keddeh Systems engineering workflows and native computational architecture",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Keddeh Systems",
+        "developerName": "Keddeh Systems",
+        "websiteURL": "https://keddeh.com"
+      }
+    }
+  }
+}
