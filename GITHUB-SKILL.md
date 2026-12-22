@@ -172,3 +172,22 @@ Keddeh Systems · ENGINEER · AUTOMATE · SCALE · https://keddeh.com
 Purpose: execute actual source independently of GitHub Actions and preserve continuing work. Form: Python library, CLI, tests, service integration, README. Factor: measure elapsed time, memory, CPU, throughput and recovery equivalence; targets require baseline. Function: materialise exact source, execute selected authorised workload, retain output and state, reconcile results. Fit: existing SERVERSPACE branch and System Estate identity. Sources: existing native runner, source_binding.py, population.py, original KEX library and execution-source inventory. Execution: actual interpreter instructions on a qualified host, not a commit. Initial test: local Git repository, Python standard library, Git executable, writable disk and CPU/RAM. Production candidates: owner hosts, native runner, eligible mesh peers, Actions optional. Dependencies: Python/Git/OS; GitHub network and credentials only for remote exchange. Recovery: preserve source, workload state and history; do not blindly replay external side effects. Acceptance: correct source binding, real execution, failure handling, restart continuity, output attribution, independent review and deployment verification. Current results: not executed under this task. Deployment: owner host after verification; no Sites substitution. Licence: preserve root Boost licence and component notices.
 ---
 Keddeh Systems · ENGINEER · AUTOMATE · SCALE · Aboudy Keddeh — Systems Architect · https://keddeh.com
+
+
+## Native source inventory — recovered catalogue
+
+- engine: 8 catalogue matches
+- wrapper: 1 catalogue matches
+- truth: 1 catalogue matches
+- assembler: 0 catalogue matches
+- compiler: 5 catalogue matches
+- GPU: 1 catalogue matches
+- CPU: 0 catalogue matches
+- 10TB: 0 catalogue matches
+- kernel: 3 catalogue matches
+- zcg: 0 catalogue matches
+- k_computer: 1 catalogue matches
+- vfs: 2 catalogue matches
+- seed: 10 catalogue matches
+
+[Exact retained source paths, revisions and provenance](skills/github/native-source-index.json). These are owner-private source references, not execution evidence. Zero matches mean the catalogue search did not locate a named asset, not that the architecture lacks it.
