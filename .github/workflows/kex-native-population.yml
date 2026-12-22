@@ -23,6 +23,14 @@ jobs:
           mkdir -p evidence
           python3 infrastructure/kex-vm/native/test_population.py 2>&1 | tee evidence/population.log
           python3 infrastructure/kex-vm/benchmark.py > evidence/compute.json
+      - name: Resolve owner domain and node address
+        env:
+          KEX_DOMAIN: keddeh.com
+          KEX_NODE_FQDN: kex-node-01.keddeh.com
+          KEX_NODE_IPV4: ${{ vars.KEX_NODE_IPV4 }}
+          KEX_NODE_IPV6: ${{ vars.KEX_NODE_IPV6 }}
+        run: |
+          python3 infrastructure/kex-vm/dns.py > evidence/dns.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
