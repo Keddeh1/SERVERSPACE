@@ -1,0 +1,30 @@
+name: KEX native population
+on:
+  push:
+    branches: [estate/native-operating-environment]
+    paths:
+      - 'infrastructure/kex-vm/**'
+      - '.github/workflows/kex-native-population.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  population:
+    runs-on: [self-hosted, linux, keddeh-serverspace]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute native population and continuation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 infrastructure/kex-vm/native/test_population.py 2>&1 | tee evidence/population.log
+          python3 infrastructure/kex-vm/benchmark.py > evidence/compute.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kex-native-computation
+          path: evidence/
