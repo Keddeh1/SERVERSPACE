@@ -2,6 +2,26 @@
 
 Canonical repository-level write-up. ENGINEER · AUTOMATE · SCALE.
 
+## Governing engineering strategy — in-place delivery
+
+The existing Keddeh architecture is the design baseline, not missing technology to be reinvented. Source lookup is an implementation activity, not a separate recovery programme or prerequisite to writing the strategy.
+
+For every GitHub population task, update this master specification in place before implementation. Define form, factor, purpose, function, fit, exact execution semantics, executable inputs and outputs, runtime, kernel, compiler, assembler, physical backing, dependencies, all eligible execution sources, test results and corrective iterations. Keep the specification and actual implementation aligned.
+
+### Native execution strategy
+Use the existing KEX ENGINE and wrappers as the runtime and kernel architecture; compile and assemble workloads against the ZCG grid and canonical truth table. Apply the established CPU/GPU architecture and 10 TB logical address space with actual read/write operations. Preserve the seed-system as the continuing worker. BRAINK governs execution; IL-LLM supplies semantic processing. Host processors, memory, storage and transport provide backing resources, not replacement architecture.
+
+### Delivery strategy
+1. Define the task in this repository-root specification.
+2. Identify existing implementations and exact interfaces; use them rather than inventing substitutes.
+3. Populate executable software, integration and tests in the same repository.
+4. Execute on eligible native or compatible backing resources; investigate each literal dependency and test mitigation.
+5. Record observed results, critique, correct and repeat.
+6. Package, document, license consistently with existing terms, deploy through authorised infrastructure and preserve continuing state.
+
+No mandatory external provider, invented supervisor or new architectural gate is introduced by this skill. Distinguish actual execution from source custody and design claims. Do not treat unfinished work as a technical impossibility. Maintain the original System Estate identity.
+
+
 ## Source: skills/github/SKILL.md
 
 # KEDDEH SYSTEMS | GitHub engineering skill
