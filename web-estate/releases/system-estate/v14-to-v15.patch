@@ -1,0 +1,199 @@
+Keddeh Systems | System Estate | Delivery plan recovery
+Base 23a7a748405e0413b2d60e93f5fdd7a2382a1a00 (native Site v14)
+Target 2a9bbfaf0ff58e5c7ddaf9abf3b11b2fdfc35dc2 (native Site v15)
+Deployment appgdep_6b2a6261d6608191b9b6502e64d77b72
+
+Apply with git apply from the native base checkout only. Run npm run verify
+to regenerate public/verification.json, then npm run build. Excludes README
+and generated report. See docs/SYSTEM-ESTATE-PRODUCT-ENGINEERING.md.
+
+diff --git a/app/globals.css b/app/globals.css
+index 8d0a18f..23bce2c 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -525 +525,6 @@ button,input,select,textarea{font-family:inherit}
+ @media(max-width:650px){.keddeh-estate-nav{row-gap:8px;padding-block:10px}.estate-local-nav{gap:4px 16px;padding-block:8px;font-size:.875rem}}
++
++.plan-file { display:grid; gap:.55rem; margin-block:1rem; font-weight:600; min-width:0 }
++.plan-file input { width:100%; min-width:0; font:inherit; font-weight:400 }
++.plan-file input::file-selector-button { background:#193d74; color:white; border:0; border-radius:10px; padding:.8rem 1rem; margin-right:.75rem; cursor:pointer }
++.plan-file input:focus-visible { outline:3px solid #2453aa; outline-offset:4px }
+diff --git a/app/page.tsx b/app/page.tsx
+index f04bbe6..a30b1c9 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -25,3 +25,3 @@ import RecursiveProjection from "../components/RecursiveProjection";
+ import RuntimeLaunch from "../components/RuntimeLaunch";
+-import { deriveWorkflow, standards } from "../lib/workflows";
++import { deriveWorkflow, restorePlan, standards } from "../lib/workflows";
+ 
+@@ -473,2 +473,29 @@ export default function Home() {
+ 
++  const [restoreStatus, setRestoreStatus] = useState("");
++  const [reading, setReading] = useState(false);
++  const openPlan = async (file: File) => {
++    setReading(true);
++    try {
++      if (file.size > 256 * 1024) throw new Error("Choose a plan under 256 KB.");
++      const { plan, references } = restorePlan(await file.text());
++      if (!window.confirm("Open " + plan.title + " (" + plan.stage + ", " + plan.priority + ")? This replaces references for this combination only.")) {
++        setRestoreStatus("Cancelled. Your current plan is unchanged.");
++        return;
++      }
++      setOutcomeId(plan.goal);
++      setStageId(plan.stage);
++      setConstraintId(plan.priority);
++      setEvidence(previous => ({ ...previous, ...references }));
++      setCopyState("idle");
++      setExportState("");
++      const count = Object.values(references).filter(Boolean).length;
++      setRestoreStatus("Plan opened. " + count + " of 5 steps have references. Independent review is pending.");
++    } catch (error) {
++      const reason = error instanceof SyntaxError ? "Invalid JSON." : "Use an unmodified System Estate V1 export up to 256 KB.";
++      setRestoreStatus("Could not open this plan. " + reason + " Your work is unchanged.");
++    } finally {
++      setReading(false);
++    }
++  };
++
+   const downloadWorkflow = () => {
+@@ -591,3 +618,3 @@ export default function Home() {
+ 
+-      <nav className="estate-local-nav" aria-label="On this page"><a href="#launch">Launch software</a><a href="#observer-workspace">Spatial workspace</a><a href="#structural-projector">Recursive projection</a><a href="#estate-explorer">Choose a system</a><a href="#standards">Evidence and delivery</a></nav>
++      <nav className="estate-local-nav" aria-label="On this page"><a href="#launch">Launch software</a><a href="#observer-workspace">Spatial workspace</a><a href="#structural-projector">Recursive projection</a><a href="#estate-explorer">Choose a system</a><a href="#intake">Delivery plan</a><a href="#standards">Evidence and delivery</a></nav>
+       <main id="top">
+@@ -681,3 +708,3 @@ export default function Home() {
+ </details>
+-        <details className="estate-secondary"><summary>Prepare a local delivery brief · optional</summary>
++        <details className="estate-secondary"><summary>Create or reopen a delivery plan</summary>
+         <section className="intake" id="intake" aria-labelledby="intake-title">
+@@ -685,4 +712,14 @@ export default function Home() {
+             <p className="kicker">YOUR WORKFLOW</p>
+-            <h2 id="intake-title">Build a suggested delivery plan.</h2>
+-            <p>Change a choice to update your plan. This optional planning tool turns your selections into a draft brief. Its suggestions are page-implementation logic; they do not redefine Keddeh architecture or authorise a change.</p>
++            <h2 id="intake-title">Plan your delivery</h2>
++            <p>Choose a goal, stage and priority below, or reopen a downloaded plan. Your file stays in this browser. Current guidance applies and all references remain unverified.</p>
++            <label className="plan-file" htmlFor="plan-file">Open a saved plan (.json)
++              <input id="plan-file" type="file" accept=".json,application/json" disabled={reading}
++                onChange={event => {
++                  const file = event.currentTarget.files?.[0];
++                  event.currentTarget.value = "";
++                  if (file) return openPlan(file);
++                }} />
++            </label>
++            <p role="status">{reading ? "Reading plan…" : restoreStatus}</p>
++            <a className="workflow-link" href="#delivery-path">Review steps and references</a>
+           </div>
+@@ -805,3 +842,3 @@ export default function Home() {
+           <p className="kicker">PAGE IMPLEMENTATION / ACCOUNTABILITY</p><h2 id="accountability-title">Architecture authorship and page delivery.</h2>
+-          <div className="attribution-grid"><div><h3>Architecture and authorship</h3><p>Aboudy Keddeh — Systems Architect, Keddeh Systems. The 18 foundry identities and the distinct BRAINK, KEX and IL-LLM responsibilities belong to the established architecture.</p><p>Codex, the AI implementation assistant, wrote the page presentation, catalogue summaries and suggested planner rules. That implementation authorship is separate from Aboudy Keddeh’s architectural authorship.</p></div><div><h3>Correction of the previous page</h3><p>The previous implementation incorrectly labelled a public page “Private prototype”, placed a generic planner before the architecture, and attributed assistant-written planning interpretations to Keddeh Systems. Those were page-delivery errors.</p><p>This revision corrects that framing, provides direct software paths and preserves each foundry’s identity. Automated page and interaction checks are implementation observations. Browser visual review and independent assessment remain outstanding for this page.</p><a href="https://www.keddeh.com/estate/delivery-record.json">Inspect the implementation record ↗</a></div></div>
++          <div className="attribution-grid"><div><h3>Architecture and authorship</h3><p>Aboudy Keddeh — Systems Architect, Keddeh Systems. The 18 foundry identities and the distinct BRAINK, KEX and IL-LLM responsibilities belong to the established architecture.</p><p>Codex, the AI implementation assistant, wrote the page presentation, catalogue summaries and suggested planner rules. That implementation authorship is separate from Aboudy Keddeh’s architectural authorship.</p></div><div><h3>What travels with your plan</h3><p>Download the plan before leaving. Reopening it restores your choices and evidence references. Save files and machine state in their original workspace separately.</p><a href="https://www.keddeh.com/estate/delivery-record.json">Inspect the implementation record ↗</a></div></div>
+         </section>
+diff --git a/lib/vite-env.d.ts b/lib/vite-env.d.ts
+new file mode 100644
+index 0000000..11f02fe
+--- /dev/null
++++ b/lib/vite-env.d.ts
+@@ -0,0 +1 @@
++/// <reference types="vite/client" />
+diff --git a/lib/workflows.ts b/lib/workflows.ts
+index e610bbb..c23aaf3 100644
+--- a/lib/workflows.ts
++++ b/lib/workflows.ts
+@@ -29 +29,27 @@ export function deriveWorkflow(goal: Goal, stage: Stage, priority: Priority) {
+ }
++
++// Restore only visitor input. All instructions, review states and links come from this release.
++export function restorePlan(text: string) {
++  const data = JSON.parse(text);
++  if (data?.schema !== 'KEDDEH_USER_WORKFLOW_V1' ||
++      !['market-frontage','operational-website','capability-map'].includes(data.goal) ||
++      !['new-undertaking','existing-website','ready-to-build'].includes(data.stage) ||
++      !['clarity','conversion','delivery'].includes(data.priority)) {
++    throw new Error('Choose a System Estate V1 plan.');
++  }
++  const plan = deriveWorkflow(data.goal, data.stage, data.priority);
++  if (data.id !== plan.id || !Array.isArray(data.gates) || data.gates.length !== plan.gates.length) {
++    throw new Error('The plan identity or step count is invalid.');
++  }
++  const references: Record<string,string> = {};
++  for (const [i, gate] of plan.gates.entries()) {
++    const item = data.gates[i];
++    const value = item?.evidenceReference;
++    if (item?.id !== gate.id || !(value === null || (typeof value === 'string' &&
++        value.length <= 500 && !/[\r\n\0]/.test(value)))) {
++      throw new Error('Check the step order and evidence references.');
++    }
++    references[plan.id + '/' + gate.id] = value ?? '';
++  }
++  return { plan, references };
++}
+diff --git a/package.json b/package.json
+index 508a8f5..2d2e285 100644
+--- a/package.json
++++ b/package.json
+@@ -9,2 +9,3 @@
+     "install:ci": "bash scripts/install-pnpm.sh",
++    "verify": "tsc --noEmit --incremental false && node tests/design-coherence.mjs && node tests/launch-contract.mjs && node tests/observer-workspace.mjs && node tests/projection-ledger.mjs && node tests/workflows.mjs",
+     "dev": "node scripts/run-framework.mjs dev",
+diff --git a/tests/workflows.mjs b/tests/workflows.mjs
+index 847eb51..445aea4 100644
+--- a/tests/workflows.mjs
++++ b/tests/workflows.mjs
+@@ -16,3 +16,3 @@ function compile(file, imports = {}) {
+ }
+-const { deriveWorkflow, standards } = compile('lib/workflows.ts');
++const { deriveWorkflow, restorePlan, standards } = compile('lib/workflows.ts');
+ check('WF-01', ['hcd','quality'], 'All 27 goal/stage/priority combinations produce bounded workflows with distinct identities, complete handoffs and known standards.', () => {
+@@ -46,3 +46,3 @@ const mockReact = { ...React,
+ };
+-const { default: Home } = compile('app/page.tsx', { react: mockReact, '../components/RuntimeLaunch':{__esModule:true,default:()=>React.createElement('section',{id:'launch'})}, '../components/RecursiveProjection':{__esModule:true,default:()=>React.createElement('section',{id:'structural-projector'})}, '../components/ObserverWorkspace': {__esModule:true,default:()=>React.createElement('section',{id:'observer-workspace'})}, '../lib/workflows': {deriveWorkflow,standards} });
++const { default: Home } = compile('app/page.tsx', { react: mockReact, '../components/RuntimeLaunch':{__esModule:true,default:()=>React.createElement('section',{id:'launch'})}, '../components/RecursiveProjection':{__esModule:true,default:()=>React.createElement('section',{id:'structural-projector'})}, '../components/ObserverWorkspace': {__esModule:true,default:()=>React.createElement('section',{id:'observer-workspace'})}, '../lib/workflows': {deriveWorkflow,restorePlan,standards} });
+ function render(){ cursor=0; return Home(); }
+@@ -126,2 +126,46 @@ try {
+   assert.match(textOf(render()),/copy it manually/);
++  const originalWindow = globalThis.window;
++  let allow = false;
++  globalThis.window = { confirm: () => allow };
++  const reopen = async blob => {
++    const field = walk(render(), n => n.props.id === 'plan-file')[0];
++    await field.props.onChange({ currentTarget: { files: [blob] } });
++  };
++  const reference = () => walk(render(), n => n.props.id === 'evidence-need')[0].props.value;
++  try {
++    state = [];
++    input('outcome','operational-website');
++    walk(render(), n => n.props.id === 'evidence-need')[0].props.onChange({target:{value:'other plan'}});
++    await reopen(capturedDownload);
++    assert.equal(reference(),'other plan');
++    allow = true;
++    await reopen(new Blob(['{']));
++    assert.equal(reference(),'other plan');
++    await reopen(new Blob([' '.repeat(262145)]));
++    assert.equal(reference(),'other plan');
++    const forged = structuredClone(record);
++    forged.gates[0].independentReview = 'PASS';
++    forged.gates[0].action = 'foreign instruction';
++    await reopen(new Blob([JSON.stringify(forged)]));
++    assert.equal(reference(),record.gates[0].evidenceReference);
++    assert.ok(!textOf(render()).includes('foreign instruction'));
++    walk(render(),n=>n.type==='button' && textOf(n)==='Download this plan')[0].props.onClick();
++    const roundTrip = JSON.parse(await capturedDownload.text());
++    assert.deepEqual(roundTrip.gates,record.gates);
++    input('outcome','operational-website');
++    input('stage','new-undertaking');
++    input('constraint','clarity');
++    assert.equal(reference(),'other plan');
++    check('RESTORE-01',['security','quality'],'Fresh session restore, cancellation, size limit, malformed JSON, isolated references and review integrity.',()=>{
++      for (const mutate of [
++        r=>r.schema='v0', r=>r.goal='__proto__', r=>r.stage='unknown', r=>r.priority='unknown',
++        r=>r.id='other', r=>r.gates.pop(), r=>r.gates.reverse(), r=>r.gates[1]=r.gates[0],
++        r=>r.gates[0].evidenceReference={}, r=>r.gates[0].evidenceReference='x'.repeat(501)
++      ]) {
++        const bad = structuredClone(record);
++        mutate(bad);
++        assert.throws(()=>restorePlan(JSON.stringify(bad)));
++      }
++    });
++  } finally { globalThis.window = originalWindow; }
+ } finally { URL.createObjectURL=oldCreate; URL.revokeObjectURL=oldRevoke; Object.defineProperty(globalThis,'document',{configurable:true,value:originalDocument}); Object.defineProperty(globalThis,'navigator',{configurable:true,value:originalNavigator}); }
