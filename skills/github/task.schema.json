@@ -1,0 +1,647 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Keddeh engineering task",
+  "type": "object",
+  "required": [
+    "identity_and_owner_authority",
+    "objective_and_user_purpose",
+    "form_and_deliverable_formats",
+    "factor_and_measurable_design_parameters",
+    "function_and_interfaces",
+    "fit_and_compatibility",
+    "source_inventory_and_provenance",
+    "execution_meaning_and_observable_effects",
+    "what_runs_entrypoint_inputs_outputs",
+    "what_runs_it_interpreter_host_scheduler",
+    "how_it_runs_exact_commands_sequence",
+    "physical_resources_CPU_GPU_RAM_storage_network_power",
+    "dependencies_version_necessity_installation_licence",
+    "dependency_failure_and_mitigation",
+    "execution_source_alternatives_and_selection",
+    "security_and_permissions",
+    "state_continuity_and_recovery",
+    "test_methods_and_expected_results",
+    "actual_execution_results_and_evidence",
+    "deployment_and_rollback",
+    "documentation_and_licensing",
+    "critique_and_corrective_iteration"
+  ],
+  "properties": {
+    "identity_and_owner_authority": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "objective_and_user_purpose": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "form_and_deliverable_formats": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "factor_and_measurable_design_parameters": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "function_and_interfaces": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fit_and_compatibility": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source_inventory_and_provenance": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "execution_meaning_and_observable_effects": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "what_runs_entrypoint_inputs_outputs": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "what_runs_it_interpreter_host_scheduler": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "how_it_runs_exact_commands_sequence": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "physical_resources_CPU_GPU_RAM_storage_network_power": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dependencies_version_necessity_installation_licence": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dependency_failure_and_mitigation": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "execution_source_alternatives_and_selection": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "security_and_permissions": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "state_continuity_and_recovery": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_methods_and_expected_results": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actual_execution_results_and_evidence": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deployment_and_rollback": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documentation_and_licensing": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "critique_and_corrective_iteration": {
+      "type": "object",
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "planned",
+            "implemented",
+            "verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
