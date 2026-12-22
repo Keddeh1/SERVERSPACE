@@ -1,5 +1,5 @@
 """Keddeh Systems engineering MCP service; local development transport."""
-import json, os
+import json, os, sys, base64
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -33,6 +33,23 @@ def read_engineering_task(task_id: str, revision: int | None = None) -> dict:
 def populate_engineering_task(task_id: str, task: dict, expected_revision: int = 0) -> dict:
     """Persist a complete engineering task locally; does not execute the workload."""
     return store().put(task_id,task,expected_revision)
+
+@server.tool(annotations=ToolAnnotations(readOnlyHint=True,openWorldHint=False))
+def compute_population(text: str, matrix: list[int], prior_seed: str | None = None) -> dict:
+    """Execute the experimental KEX population implementation and return its continuing state."""
+    sys.path.insert(0,str(ROOT.parents[1]/"infrastructure/kex-vm/native"))
+    from population import Population
+    if len(text)>100000 or not 1<=len(matrix)<=1024:
+        raise ValueError("input exceeds local service resource budget")
+    if prior_seed is not None:
+        raise ValueError("external seed decoding requires bounded decompression; use native local continuation until implemented")
+    p=Population(matrix)
+    p.populate(text)
+    seed=p.seed()
+    restored=Population.rehydrate(seed)
+    if restored.text()!=text:
+        raise RuntimeError("population roundtrip mismatch")
+    return {"positions":len(p.addresses),"vocabulary":len(p.words),"seed":base64.b64encode(seed).decode(),"roundtrip":True,"implementation":"experimental population; not full KEX ENGINE"}
 
 if __name__=="__main__":
     server.run(transport="streamable-http")
